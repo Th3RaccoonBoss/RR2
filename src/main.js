@@ -7,6 +7,14 @@ document.documentElement.classList.add("js");
 const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
 const FINE_POINTER = window.matchMedia("(hover: hover) and (pointer: fine)");
 const ANALYTICS_PROPERTY_MAX_LENGTH = 120;
+const GOOGLE_BUSINESS_CAMPAIGN = "google_business_profile";
+const GOOGLE_BUSINESS_LANDING_KEY = "rr_google_business_landing_sent";
+
+function isGoogleBusinessCampaign(campaign) {
+  return campaign.campaign_source === "google" &&
+    campaign.campaign_medium === "organic" &&
+    campaign.campaign_name === GOOGLE_BUSINESS_CAMPAIGN;
+}
 const CAMPAIGN_PROPERTY_KEYS = new Set([
   "campaign_source",
   "campaign_medium",
@@ -97,7 +105,10 @@ function track(eventName, properties = {}) {
   const vercelPropertyPriority =
     safeEventName === "ai_referral_landing"
       ? ["campaign_source", "campaign_landing_path"]
-      : [
+      : isGoogleBusinessCampaign(safeProperties) &&
+          ["google_business_profile_landing", "phone_click", "mobile_sticky_call_click", "form_submit_success"].includes(safeEventName)
+        ? ["campaign_name", "campaign_landing_path"]
+        : [
           "CTA_position",
           "service_interest",
           "intent",
@@ -158,14 +169,25 @@ function persistCampaign() {
   const campaign = sanitizedAnalyticsProperties({
     ...existing,
     ...(hasIncomingCampaign ? incoming : {}),
-    campaign_landing_path:
-      existing.campaign_landing_path ||
-      (hasIncomingCampaign ? window.location.pathname : undefined)
+    campaign_landing_path: hasIncomingCampaign
+      ? (existing.campaign_source === incoming.campaign_source &&
+          existing.campaign_medium === incoming.campaign_medium &&
+          existing.campaign_name === incoming.campaign_name
+          ? existing.campaign_landing_path || window.location.pathname
+          : window.location.pathname)
+      : existing.campaign_landing_path
   });
 
   try {
     if (Object.values(campaign).some(Boolean)) {
       sessionStorage.setItem("rr_campaign", JSON.stringify(campaign));
+    }
+    if (
+      isGoogleBusinessCampaign(incoming) &&
+      sessionStorage.getItem(GOOGLE_BUSINESS_LANDING_KEY) !== "1"
+    ) {
+      track("google_business_profile_landing", campaign);
+      sessionStorage.setItem(GOOGLE_BUSINESS_LANDING_KEY, "1");
     }
     if (
       isChatGptReferral &&
