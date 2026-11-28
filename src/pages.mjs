@@ -659,18 +659,18 @@ const barringtonFaqs = [
 
 const barrington = {
   path: "/service-areas/barrington-il/",
-  lastModified: "2026-11-04",
+  lastModified: "2026-11-28",
   html: layout({
-    title: "Barrington Roofing & Storm Restoration",
+    title: "Roof Repair & Replacement in Barrington, IL",
     description:
-      "Barrington storm-damage restoration and direct-pay roofing. Wind or hail concerns, roof repair or replacement: call (224) 500-6825 for a free inspection.",
+      "Barrington-based roof repair, roof replacement and wind or hail inspections. Call (224) 500-6825 to discuss your roof or request a free inspection.",
     path: "/service-areas/barrington-il/",
     pageType: "location",
     faqItems: barringtonFaqs,
     body: `
       ${pageHero({
         eyebrow: "Barrington, Illinois",
-        title: "Storm restoration &amp; roofing<br>in Barrington, IL.",
+        title: "Roof repair &amp; replacement<br>in Barrington, IL.",
         breadcrumbLabel: "Barrington, IL",
         breadcrumbItems: [
           { label: "Service Areas", href: "/service-areas/" },
@@ -727,6 +727,8 @@ const barrington = {
             <h3>Roof replacement</h3>
             <p>If you are considering replacement, start with the condition of the existing roof and the scope of work. We explain the findings and proposed work so you can make an informed decision.</p>
             <a class="text-link" href="/resources/roof-repair-vs-replacement-chicago/">Understand repair versus replacement ${icon("arrow")}</a>
+            <p>If you are planning a new roof, ask us to check whether there is enough intake and exhaust ventilation. Adding exhaust vents alone may not solve a shortage of intake air.</p>
+            <a class="text-link" href="/resources/attic-ventilation-roof-replacement/">Read our attic ventilation guide ${icon("arrow")}</a>
           </div>
         </div>
       </section>

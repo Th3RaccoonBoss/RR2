@@ -21,7 +21,7 @@
     "audit:overflow": "node scripts/audit-overflow.mjs",
     "audit:vitals": "node scripts/audit-vitals.mjs",
     "audit": "npm run audit:overflow && npm run audit:vitals && npm run audit:frames",
-    "test": "npm run build && npm run check && npm run check:ai-search && npm run check:lead-intake && npm run check:images"
+    "test": "npm run build && npm run check && npm run check:ai-search && npm run check:lead-intake && node --test scripts/check-campaign-analytics.mjs && npm run check:images"
   },
   "engines": {
     "node": ">=20"
